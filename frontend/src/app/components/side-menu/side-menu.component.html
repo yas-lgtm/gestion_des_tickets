@@ -1,0 +1,36 @@
+<button mat-icon-button (click)="toggleMenu()" class="menu-toggle">
+  <mat-icon>menu</mat-icon>
+</button>
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" [(opened)]="opened" class="side-menu">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/tickets" (click)="toggleMenu()">Tickets</a>
+      <a mat-list-item routerLink="/ticket_type" (click)="toggleMenu()">Ticket Type</a>
+      <a mat-list-item routerLink="/article" (click)="toggleMenu()">Article</a>
+      <a mat-list-item routerLink="/ticket_history" (click)="toggleMenu()">Ticket History</a>
+      <a mat-list-item routerLink="/ticket_state" (click)="toggleMenu()">Ticket State</a>
+      <a mat-list-item routerLink="/ticket_priority" (click)="toggleMenu()">Ticket Priority</a>
+      <a mat-list-item routerLink="/users" (click)="toggleMenu()">Users</a>
+      <a mat-list-item routerLink="/customer_user" (click)="toggleMenu()">Customer User</a>
+      <a mat-list-item routerLink="/service" (click)="toggleMenu()">Service</a>
+      <a mat-list-item routerLink="/queue" (click)="toggleMenu()">Queue</a>
+      <div class="side-menu-header">
+        <div class="user-info">
+          <mat-icon class="user-avatar" *ngIf="user?.avatar; else defaultAvatar">
+            <img [src]="user.avatar" alt="User Avatar" class="avatar-img"/>
+          </mat-icon>
+          <ng-template #defaultAvatar>
+            <mat-icon class="user-avatar">account_circle</mat-icon>
+          </ng-template>
+          <span class="user-name">{{ user?.name }}</span>
+        </div>
+        <button mat-icon-button color="warn" class="logout-icon-btn" (click)="logout()">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </mat-nav-list>
+  </mat-sidenav>
+  <div class="sidenav-content">
+    <ng-content></ng-content>
+  </div>
+</mat-sidenav-container>

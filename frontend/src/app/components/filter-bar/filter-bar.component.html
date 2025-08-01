@@ -1,0 +1,8 @@
+<div>
+    <label>État: <input [(ngModel)]="state" /></label>
+    <label>Priorité: <input [(ngModel)]="priority" /></label>
+    <label>File: <input [(ngModel)]="queue" /></label>
+    <label>Du: <input type="date" [(ngModel)]="fromDate" /></label>
+    <label>Au: <input type="date" [(ngModel)]="toDate" /></label>
+    <button (click)="applyFilter()">Filtrer</button>
+</div>

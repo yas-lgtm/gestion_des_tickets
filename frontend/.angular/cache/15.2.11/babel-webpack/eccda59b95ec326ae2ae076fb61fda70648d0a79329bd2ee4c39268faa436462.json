@@ -1,0 +1,1 @@
+{"ast":null,"code":"export class DashboardComponent {\n  constructor(router) {\n    this.router = router;\n  }\n  logout() {\n    localStorage.removeItem('token');\n    this.router.navigate(['/login']);\n  }\n}","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

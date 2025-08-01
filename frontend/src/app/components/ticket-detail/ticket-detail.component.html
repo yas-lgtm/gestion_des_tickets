@@ -1,0 +1,11 @@
+<div *ngIf="ticket">
+    <h2>Détail du ticket {{ ticket.tn }}</h2>
+    <ul>
+        <li><strong>Titre:</strong> {{ ticket.title }}</li>
+        <li><strong>File:</strong> {{ ticket.queueId }}</li>
+        <li><strong>Priorité:</strong> {{ ticket.ticketPriorityId }}</li>
+        <li><strong>État:</strong> {{ ticket.ticketStateId }}</li>
+        <li><strong>Jours ouvrés:</strong> {{ ticket.businessDays }}</li>
+        <!-- ...autres champs... -->
+    </ul>
+</div>

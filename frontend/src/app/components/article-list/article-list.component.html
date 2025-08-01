@@ -1,0 +1,10 @@
+<div>
+    <h3>Articles du ticket</h3>
+    <ul>
+        <li *ngFor="let article of articles">
+            <strong>{{ article.aSubject }}</strong><br>
+            <span>{{ article.aBody }}</span>
+            <small>{{ article.createTime }}</small>
+        </li>
+    </ul>
+</div>

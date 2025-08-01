@@ -1,0 +1,9 @@
+<div>
+    <h3>Historique du ticket</h3>
+    <ul>
+        <li *ngFor="let h of history">
+            <strong>{{ h.name }}</strong>
+            <span>{{ h.createTime }}</span>
+        </li>
+    </ul>
+</div>

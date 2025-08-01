@@ -1,0 +1,27 @@
+<div>
+    <h2>Liste des tickets</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Numéro</th>
+                <th>Titre</th>
+                <th>File</th>
+                <th>Priorité</th>
+                <th>État</th>
+                <th>Jours ouvrés</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let ticket of tickets">
+                <td>{{ ticket.id }}</td>
+                <td>{{ ticket.tn }}</td>
+                <td>{{ ticket.title }}</td>
+                <td>{{ ticket.queueId }}</td>
+                <td>{{ ticket.ticketPriorityId }}</td>
+                <td>{{ ticket.ticketStateId }}</td>
+                <td>{{ ticket.businessDays }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

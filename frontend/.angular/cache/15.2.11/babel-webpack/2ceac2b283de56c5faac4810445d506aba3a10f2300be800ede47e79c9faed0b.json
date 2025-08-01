@@ -1,0 +1,1 @@
+{"ast":null,"code":"export class SideMenuComponent {\n  constructor(router) {\n    this.router = router;\n    this.opened = true;\n  }\n  toggleMenu() {\n    this.opened = !this.opened;\n  }\n  logout() {\n    localStorage.removeItem('token');\n    this.router.navigate(['/login']);\n  }\n}","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

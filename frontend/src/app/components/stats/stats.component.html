@@ -1,0 +1,9 @@
+<div *ngIf="stats">
+    <h2>Statistiques globales</h2>
+    <ul>
+        <li>Total tickets : {{ stats.totalTickets }}</li>
+        <li>Tickets ouverts : {{ stats.openTickets }}</li>
+        <li>Tickets fermés : {{ stats.closedTickets }}</li>
+        <li>Durée moyenne de traitement : {{ stats.avgProcessingTime }} jours ouvrés</li>
+    </ul>
+</div>

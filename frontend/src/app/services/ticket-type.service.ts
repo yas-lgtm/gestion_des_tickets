@@ -1,0 +1,19 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { TicketType } from '../models/ticket-type.model';
+
+@Injectable({ providedIn: 'root' })
+export class TicketTypeService {
+    private apiUrl = '/api/types';
+
+    constructor(private http: HttpClient) {}
+
+    getTypes(): Observable<TicketType[]> {
+        return this.http.get<TicketType[]>(this.apiUrl);
+    }
+
+    getTypeDetail(id: number): Observable<TicketType> {
+        return this.http.get<TicketType>(`${this.apiUrl}/${id}`);
+    }
+}
