@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Pipe, PipeTransform } from '@angular/core';
-import { ArticleService } from '../../services/article.service';
+import { TicketService } from '../../services/ticket.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { FormsModule } from '@angular/forms';
@@ -32,10 +32,10 @@ export class ArticleListComponent implements OnInit {
   currentPage = 1;
 
   // Data
-  articles: any[] = [];
-  filteredArticles: any[] = [];
-  currentArticle: any = this.createEmptyArticle();
-  editingArticle = false;
+  tickets: any[] = [];
+  filteredTickets: any[] = [];
+  currentTicket: any = {};
+  editingTicket = false;
   showForm = false;
 
   // Filters
@@ -43,43 +43,38 @@ export class ArticleListComponent implements OnInit {
   ticketIdFilter: number | null = null;
   dateFilter: string | null = null;
 
-  constructor(private articleService: ArticleService) {}
+  constructor(private ticketService: TicketService) {}
 
   ngOnInit(): void {
-    this.loadArticles();
+    this.loadTickets();
   }
 
   // Data methods
-  async loadArticles(): Promise<void> {
-    try {
-      this.articleService.getAll().subscribe({
-        next: (res) => {
-          this.articles = res.content || res;
-          this.applyFilters();
-        },
-        error: (error) => {
-          console.error('Erreur lors du chargement des articles', error);
-        }
-      });
-    } catch (error) {
-      console.error('Error loading articles', error);
-    }
+  loadTickets(): void {
+    this.ticketService.getTickets({ page: 0, size: 1000 }).subscribe({
+      next: (res) => {
+        this.tickets = res.content || res;
+        this.applyTicketFilters();
+      },
+      error: (error) => {
+        console.error('Erreur lors du chargement des tickets', error);
+      }
+    });
   }
 
-  applyFilters(): void {
-    this.filteredArticles = this.articles.filter(article => {
+  applyTicketFilters(): void {
+    this.filteredTickets = this.tickets.filter(ticket => {
       const matchesSearch = !this.searchTerm ||
-        article.a_subject?.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        article.a_body?.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        article.id.toString().includes(this.searchTerm);
+        ticket.title?.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        ticket.tn?.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        ticket.id.toString().includes(this.searchTerm);
 
-      const matchesTicket = !this.ticketIdFilter || 
-        article.ticket_id === this.ticketIdFilter;
+      const matchesTicketId = !this.ticketIdFilter || ticket.id === this.ticketIdFilter;
 
       const matchesDate = !this.dateFilter ||
-        new Date(article.create_time).toISOString().split('T')[0] === this.dateFilter;
+        new Date(ticket.create_time).toISOString().split('T')[0] === this.dateFilter;
 
-      return matchesSearch && matchesTicket && matchesDate;
+      return matchesSearch && matchesTicketId && matchesDate;
     });
 
     this.currentPage = 1;
@@ -89,7 +84,7 @@ export class ArticleListComponent implements OnInit {
     this.searchTerm = '';
     this.ticketIdFilter = null;
     this.dateFilter = null;
-    this.applyFilters();
+    this.applyTicketFilters();
   }
 
   // Article CRUD operations
@@ -112,31 +107,31 @@ export class ArticleListComponent implements OnInit {
   }
 
   editArticle(article: any): void {
-    this.currentArticle = { ...article };
-    this.editingArticle = true;
+    this.currentTicket = { ...article };
+    this.editingTicket = true;
     this.showForm = true;
   }
 
   cancelEdit(): void {
-    this.currentArticle = this.createEmptyArticle();
-    this.editingArticle = false;
+    this.currentTicket = this.createEmptyArticle();
+    this.editingTicket = false;
   }
 
   async saveArticle(): Promise<void> {
     try {
-      if (this.editingArticle) {
-        this.articleService.update(this.currentArticle).subscribe({
+      if (this.editingTicket) {
+        this.ticketService.updateTicket(this.currentTicket.id, this.currentTicket).subscribe({
           next: () => {
-            this.loadArticles();
+            this.loadTickets();
             this.cancelEdit();
             this.showForm = false;
           },
           error: (err) => console.error('Erreur lors de la mise à jour', err)
         });
       } else {
-        this.articleService.create(this.currentArticle).subscribe({
+        this.ticketService.createTicket(this.currentTicket).subscribe({
           next: () => {
-            this.loadArticles();
+            this.loadTickets();
             this.cancelEdit();
             this.showForm = false;
           },
@@ -151,8 +146,8 @@ export class ArticleListComponent implements OnInit {
   async deleteArticle(article: any): Promise<void> {
     if (confirm('Êtes-vous sûr de vouloir supprimer cet article ?')) {
       try {
-        this.articleService.delete(article.id).subscribe({
-          next: () => this.loadArticles(),
+        this.ticketService.deleteTicket(article.id).subscribe({
+          next: () => this.loadTickets(),
           error: (err) => console.error('Erreur lors de la suppression', err)
         });
       } catch (error) {
@@ -163,16 +158,16 @@ export class ArticleListComponent implements OnInit {
 
   // Pagination
   get totalPages(): number {
-    return Math.ceil(this.filteredArticles.length / this.pageSize);
+    return Math.ceil(this.filteredTickets.length / this.pageSize);
   }
 
   get hasFilters(): boolean {
     return !!this.searchTerm || !!this.ticketIdFilter || !!this.dateFilter;
   }
 
-  getPaginatedArticles(): any[] {
+  getPaginatedTickets(): any[] {
     const start = (this.currentPage - 1) * this.pageSize;
-    return this.filteredArticles.slice(start, start + this.pageSize);
+    return this.filteredTickets.slice(start, start + this.pageSize);
   }
 
   previousPage(): void {
@@ -184,6 +179,21 @@ export class ArticleListComponent implements OnInit {
   nextPage(): void {
     if (this.currentPage < this.totalPages) {
       this.currentPage++;
+    }
+  }
+
+  editTicket(ticket: any): void {
+    this.currentTicket = { ...ticket };
+    this.editingTicket = true;
+    this.showForm = true;
+  }
+
+  deleteTicket(ticket: any): void {
+    if (confirm('Êtes-vous sûr de vouloir supprimer ce ticket ?')) {
+      this.ticketService.deleteTicket(ticket.id).subscribe({
+        next: () => this.loadTickets(),
+        error: (err) => console.error('Erreur lors de la suppression', err)
+      });
     }
   }
 }
