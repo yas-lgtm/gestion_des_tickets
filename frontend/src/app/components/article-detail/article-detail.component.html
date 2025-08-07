@@ -1,0 +1,16 @@
+<div class="article-detail-container" *ngIf="!loading && article">
+  <div class="table-header">
+    <div class="header-content">
+      <h2>Détail de l'article</h2>
+    </div>
+  </div>
+  <div class="detail-section">
+    <div class="detail-row"><span class="label">ID :</span> <span>{{ article.id }}</span></div>
+    <div class="detail-row"><span class="label">Ticket ID :</span> <span>{{ article.ticketId }}</span></div>
+    <div class="detail-row"><span class="label">Sujet :</span> <span>{{ article.aSubject }}</span></div>
+    <div class="detail-row"><span class="label">Corps :</span> <span>{{ article.aBody }}</span></div>
+    <div class="detail-row"><span class="label">Date de création :</span> <span>{{ article.createTime }}</span></div>
+  </div>
+</div>
+<div *ngIf="loading" class="loading">Chargement...</div>
+<div *ngIf="error && !loading" class="error">{{ error }}</div>

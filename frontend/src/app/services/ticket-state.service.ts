@@ -16,4 +16,16 @@ export class TicketStateService {
     getStateDetail(id: number): Observable<TicketState> {
         return this.http.get<TicketState>(`${this.apiUrl}/${id}`);
     }
+
+    createState(state: Partial<TicketState>): Observable<TicketState> {
+        return this.http.post<TicketState>(this.apiUrl, state);
+    }
+
+    updateState(id: number, state: Partial<TicketState>): Observable<TicketState> {
+        return this.http.put<TicketState>(`${this.apiUrl}/${id}`, state);
+    }
+
+    deleteState(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    }
 }

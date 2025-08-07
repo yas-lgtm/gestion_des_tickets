@@ -1,0 +1,84 @@
+<div class="history-table-container">
+  <!-- Header Section -->
+  <div class="table-header">
+    <div class="header-content">
+      <h2>Priorités des Tickets</h2>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <div class="filters-grid">
+      <div class="filter-item">
+        <label>Recherche</label>
+        <input type="text" [(ngModel)]="searchTerm" (input)="applyFilters()" placeholder="Rechercher par nom ou ID...">
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="table-section">
+    <div class="table-wrapper">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Couleur</th>
+            <th>Ordre</th>
+            <th>Créé le</th>
+            <th>Modifié le</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let priority of getPaginatedPriorities()" class="history-row">
+            <td>{{ priority.id }}</td>
+            <td>{{ priority.name }}</td>
+            <td>
+              <span class="color-badge" [style.background-color]="priority.color"></span>
+              {{ priority.color }}
+            </td>
+            <td>{{ priority.order }}</td>
+            <td>{{ formatDate(priority.created_at) }}</td>
+            <td>{{ formatDate(priority.updated_at) }}</td>
+            <td class="actions">
+              <button class="action-btn view" (click)="viewPriority(priority)" matTooltip="Voir">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button class="action-btn edit" (click)="editPriority(priority)" matTooltip="Modifier">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button class="action-btn delete" (click)="deletePriority(priority)" matTooltip="Supprimer">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Empty State -->
+      <div *ngIf="filteredPriorities.length === 0" class="empty-state">
+        <mat-icon>inbox</mat-icon>
+        <h3>Aucune priorité trouvée</h3>
+        <p>Aucune priorité ne correspond à vos critères de recherche.</p>
+        <button class="btn-secondary" (click)="clearFilters()">Effacer les filtres</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-section" *ngIf="filteredPriorities.length > 0">
+    <div class="pagination-info">
+      Affichage de {{ (currentPage - 1) * pageSize + 1 }} à {{ Math.min(currentPage * pageSize, filteredPriorities.length) }} sur {{ filteredPriorities.length }} priorités
+    </div>
+    <div class="pagination-controls">
+      <button class="pagination-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <span class="page-info">{{ currentPage }} / {{ totalPages }}</span>
+      <button class="pagination-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

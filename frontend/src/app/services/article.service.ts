@@ -9,6 +9,11 @@ export class ArticleService {
 
     constructor(private http: HttpClient) {}
 
+    getAll(page: number = 0, size: number = 10): Observable<any> {
+        const params = new HttpParams().set('page', page).set('size', size);
+        return this.http.get<any>(this.apiUrl, { params });
+    }
+
     getArticlesByTicketId(ticketId: number, page: number = 0, size: number = 10): Observable<any> {
         const params = new HttpParams()
             .set('ticketId', ticketId)
@@ -20,4 +25,17 @@ export class ArticleService {
     getArticleDetail(id: number): Observable<Article> {
         return this.http.get<Article>(`${this.apiUrl}/${id}`);
     }
+
+    create(article: any): Observable<any> {
+        return this.http.post<any>(this.apiUrl, article);
+    }
+
+    update(article: any): Observable<any> {
+        return this.http.put<any>(`${this.apiUrl}/${article.id}`, article);
+    }
+
+    delete(id: number): Observable<any> {
+        return this.http.delete<any>(`${this.apiUrl}/${id}`);
+    }
 }
+

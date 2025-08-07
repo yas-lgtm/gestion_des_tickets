@@ -1,42 +1,139 @@
 
-<div class="dashboard-main">
-  <header class="dashboard-header">
-    <div class="header-left">
-      <img src="assets/Logo-M2M-Group.gif" alt="Logo" class="topbar-logo" />
-      <span class="topbar-title">Ticket Management</span>
-    </div>
-    <div class="header-right">
-      <span class="dashboard-user">Bienvenue, Agent</span>
-    </div>
-  </header>
-  <aside class="dashboard-sidebar">
-    <nav class="sidebar-nav">
-      <a routerLink="/dashboard" routerLinkActive="active"><i class="material-icons">dashboard</i> Dashboard</a>
-      <a routerLink="/tickets" routerLinkActive="active"><i class="material-icons">list_alt</i> Tickets</a>
-      <a routerLink="/users" routerLinkActive="active"><i class="material-icons">group</i> Utilisateurs</a>
-      <a routerLink="/stats" routerLinkActive="active"><i class="material-icons">bar_chart</i> Statistiques</a>
-    </nav>
-  </aside>
-  <section class="dashboard-content">
-    <app-side-menu></app-side-menu>
-    <div class="dashboard-content-inner">
-      <div class="dashboard-content-header">
-        <h1>Ticket Management</h1>
-        <button class="btn-new-ticket">+ Nouveau Ticket</button>
+<div class="dashboard-container">
+  <!-- Header Section -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div class="welcome-section">
+        <h1 class="welcome-title">Bienvenue sur votre Dashboard</h1>
+        <p class="welcome-subtitle">Gérez vos tickets et suivez vos performances</p>
       </div>
-      <app-dashboard-widgets
-        [ticketCount]="filteredTickets.length"
-        [avgWaitTime]="stats.avgWaitTime"
-        [slaRespect]="stats.slaRespect"
-        [mostFrequentType]="stats.mostFrequentType">
-      </app-dashboard-widgets>
-      <div class="spacer"></div>
-      <app-ticket-list
-        [tickets]="filteredTickets"
-        [states]="states"
-        [priorities]="priorities"
-        [types]="types">
-      </app-ticket-list>
     </div>
-  </section>
+  </div>
+
+  <!-- Stats Cards Section -->
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon tickets">
+          <mat-icon>confirmation_number</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">{{ tickets.length }}</h3>
+          <p class="stat-label">Total Tickets</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon pending">
+          <mat-icon>schedule</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">{{ getPendingTickets() }}</h3>
+          <p class="stat-label">En Attente</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon resolved">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">{{ getResolvedTickets() }}</h3>
+          <p class="stat-label">Résolus</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon sla">
+          <mat-icon>trending_up</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">{{ stats.slaRespect }}%</h3>
+          <p class="stat-label">Respect SLA</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Section -->
+  <div class="main-content">
+    <div class="content-grid">
+      <!-- Recent Tickets Section -->
+      <div class="content-card recent-tickets">
+        <div class="card-header">
+          <h2>Tickets Récents</h2>
+          <button class="btn-secondary" routerLink="/tickets">Voir Tout</button>
+        </div>
+        <div class="tickets-list">
+          <div *ngFor="let ticket of getRecentTickets()" class="ticket-item">
+            <div class="ticket-info">
+              <div class="ticket-title">
+                <span class="ticket-id">#{{ ticket.id }}</span>
+                <span class="ticket-subject">{{ ticket.title || 'Sujet non défini' }}</span>
+              </div>
+              <div class="ticket-meta">
+                <span class="ticket-priority" [class]="getPriorityClass(ticket.ticket_priority_id)">
+                  {{ getPriorityName(ticket.ticket_priority_id) }}
+                </span>
+                <span class="ticket-date">{{ formatDate(ticket.create_time) }}</span>
+              </div>
+            </div>
+            <div class="ticket-status" [class]="getStatusClass(ticket.ticket_state_id)">
+              {{ getStatusName(ticket.ticket_state_id) }}
+            </div>
+          </div>
+          <div *ngIf="getRecentTickets().length === 0" class="empty-state">
+            <mat-icon>inbox</mat-icon>
+            <p>Aucun ticket récent</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions Section -->
+      <div class="content-card quick-actions">
+        <div class="card-header">
+          <h2>Actions Rapides</h2>
+        </div>
+        <div class="actions-grid">
+          <button class="action-btn" routerLink="/tickets">
+            <mat-icon>add_circle</mat-icon>
+            <span>Créer Ticket</span>
+          </button>
+          <button class="action-btn" routerLink="/ticket_type">
+            <mat-icon>category</mat-icon>
+            <span>Types de Tickets</span>
+          </button>
+          <button class="action-btn" routerLink="/users">
+            <mat-icon>people</mat-icon>
+            <span>Utilisateurs</span>
+          </button>
+          <button class="action-btn" routerLink="/service">
+            <mat-icon>build</mat-icon>
+            <span>Services</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Performance Metrics -->
+      <div class="content-card performance">
+        <div class="card-header">
+          <h2>Métriques de Performance</h2>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <div class="metric-value">{{ stats.avgWaitTime }}h</div>
+            <div class="metric-label">Temps d'attente moyen</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">{{ stats.avgProcessTime }}j</div>
+            <div class="metric-label">Temps de traitement moyen</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">{{ stats.mostFrequentType || 'N/A' }}</div>
+            <div class="metric-label">Type le plus fréquent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

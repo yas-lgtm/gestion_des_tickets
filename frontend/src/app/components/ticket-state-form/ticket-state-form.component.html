@@ -1,0 +1,22 @@
+<div class="entity-form-container mat-elevation-z2">
+  <h2>{{ isEditMode ? "Modifier l'état" : 'Nouvel état' }}</h2>
+  <form [formGroup]="stateForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="name" required />
+      <mat-error *ngIf="stateForm.get('name')?.invalid && stateForm.get('name')?.touched">
+        Le nom est requis.
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Commentaires</mat-label>
+      <textarea matInput formControlName="comments" rows="3" placeholder="Commentaires optionnels..."></textarea>
+    </mat-form-field>
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="stateForm.invalid">
+        {{ isEditMode ? 'Enregistrer' : 'Créer' }}
+      </button>
+      <button mat-button type="button" (click)="cancel()">Annuler</button>
+    </div>
+  </form>
+</div>

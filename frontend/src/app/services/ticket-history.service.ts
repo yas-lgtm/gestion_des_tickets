@@ -5,19 +5,35 @@ import { TicketHistory } from '../models/ticket-history.model';
 
 @Injectable({ providedIn: 'root' })
 export class TicketHistoryService {
-    private apiUrl = '/api/ticket-history';
+  private apiUrl = '/api/ticket_history';
 
-    constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {}
 
-    getHistoryByTicketId(ticketId: number, page: number = 0, size: number = 10): Observable<any> {
-        const params = new HttpParams()
-            .set('ticketId', ticketId)
-            .set('page', page)
-            .set('size', size);
-        return this.http.get<any>(this.apiUrl, { params });
+  getTicketHistories(params?: any): Observable<any> {
+    let httpParams = new HttpParams();
+    if (params) {
+      Object.keys(params).forEach(key => {
+        if (params[key] !== undefined && params[key] !== null) {
+          httpParams = httpParams.set(key, params[key]);
+        }
+      });
     }
+    return this.http.get<any>(this.apiUrl, { params: httpParams });
+  }
 
-    getHistoryDetail(id: number): Observable<TicketHistory> {
-        return this.http.get<TicketHistory>(`${this.apiUrl}/${id}`);
-    }
+  getTicketHistory(id: number): Observable<TicketHistory> {
+    return this.http.get<TicketHistory>(`${this.apiUrl}/${id}`);
+  }
+
+  createTicketHistory(history: TicketHistory): Observable<TicketHistory> {
+    return this.http.post<TicketHistory>(this.apiUrl, history);
+  }
+
+  updateTicketHistory(id: number, history: TicketHistory): Observable<TicketHistory> {
+    return this.http.put<TicketHistory>(`${this.apiUrl}/${id}`, history);
+  }
+
+  deleteTicketHistory(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }

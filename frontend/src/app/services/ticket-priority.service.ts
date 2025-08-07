@@ -16,4 +16,16 @@ export class TicketPriorityService {
     getPriorityDetail(id: number): Observable<TicketPriority> {
         return this.http.get<TicketPriority>(`${this.apiUrl}/${id}`);
     }
+
+    createPriority(priority: Partial<TicketPriority>): Observable<TicketPriority> {
+        return this.http.post<TicketPriority>(this.apiUrl, priority);
+    }
+
+    updatePriority(id: number, priority: Partial<TicketPriority>): Observable<TicketPriority> {
+        return this.http.put<TicketPriority>(`${this.apiUrl}/${id}`, priority);
+    }
+
+    deletePriority(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    }
 }

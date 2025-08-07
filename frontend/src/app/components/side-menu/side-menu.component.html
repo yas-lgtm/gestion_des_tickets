@@ -1,36 +1,134 @@
-<button mat-icon-button (click)="toggleMenu()" class="menu-toggle">
-  <mat-icon>menu</mat-icon>
-</button>
-<mat-sidenav-container class="sidenav-container">
-  <mat-sidenav #sidenav mode="side" [(opened)]="opened" class="side-menu">
-    <mat-nav-list>
-      <a mat-list-item routerLink="/tickets" (click)="toggleMenu()">Tickets</a>
-      <a mat-list-item routerLink="/ticket_type" (click)="toggleMenu()">Ticket Type</a>
-      <a mat-list-item routerLink="/article" (click)="toggleMenu()">Article</a>
-      <a mat-list-item routerLink="/ticket_history" (click)="toggleMenu()">Ticket History</a>
-      <a mat-list-item routerLink="/ticket_state" (click)="toggleMenu()">Ticket State</a>
-      <a mat-list-item routerLink="/ticket_priority" (click)="toggleMenu()">Ticket Priority</a>
-      <a mat-list-item routerLink="/users" (click)="toggleMenu()">Users</a>
-      <a mat-list-item routerLink="/customer_user" (click)="toggleMenu()">Customer User</a>
-      <a mat-list-item routerLink="/service" (click)="toggleMenu()">Service</a>
-      <a mat-list-item routerLink="/queue" (click)="toggleMenu()">Queue</a>
-      <div class="side-menu-header">
-        <div class="user-info">
-          <mat-icon class="user-avatar" *ngIf="user?.avatar; else defaultAvatar">
-            <img [src]="user.avatar" alt="User Avatar" class="avatar-img"/>
-          </mat-icon>
-          <ng-template #defaultAvatar>
-            <mat-icon class="user-avatar">account_circle</mat-icon>
-          </ng-template>
-          <span class="user-name">{{ user?.name }}</span>
-        </div>
-        <button mat-icon-button color="warn" class="logout-icon-btn" (click)="logout()">
-          <mat-icon>logout</mat-icon>
-        </button>
+<div class="side-menu-container">
+  <!-- Side Menu -->
+  <aside class="side-menu" [class.closed]="!menuOpen">
+    <!-- Menu Header -->
+    <div class="menu-header">
+      <div class="menu-title" *ngIf="menuOpen">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
       </div>
-    </mat-nav-list>
-  </mat-sidenav>
-  <div class="sidenav-content">
+      <!-- Toggle Button (Positioned inside the side menu header) -->
+      <button mat-icon-button (click)="toggleMenu()" class="menu-toggle-btn" [class.closed]="!menuOpen">
+        <mat-icon>{{ menuOpen ? 'menu_open' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+
+    <!-- Navigation Items -->
+    <nav class="menu-nav">
+      <a routerLink="/dashboard" routerLinkActive="active" [class.active-item]="isActive('/dashboard')" class="nav-item">
+      <mat-icon>dashboard</mat-icon>
+      <span *ngIf="menuOpen">Dashboard</span>
+    </a>
+      
+      <!-- Ticket Management Expansion Panel -->
+      <mat-expansion-panel class="ticket-panel" [expanded]="isTicketPanelExpanded" *ngIf="menuOpen">
+        <mat-expansion-panel-header class="ticket-panel-header">
+          <mat-panel-title>
+            <mat-icon>settings</mat-icon>
+            <span>Ticket Management</span>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        
+        <div class="ticket-submenu">
+          <a routerLink="/tickets" routerLinkActive="active" [class.active-item]="isActive('/tickets')" class="nav-item sub-item">
+            <mat-icon>confirmation_number</mat-icon>
+            <span>Tickets</span>
+          </a>
+          <a routerLink="/ticket_type" routerLinkActive="active" [class.active-item]="isActive('/ticket_type')" class="nav-item sub-item">
+            <mat-icon>category</mat-icon>
+            <span>Ticket Type</span>
+          </a>
+          <a routerLink="/ticket_priority" routerLinkActive="active" [class.active-item]="isActive('/ticket_priority')" class="nav-item sub-item">
+            <mat-icon>priority_high</mat-icon>
+            <span>Ticket Priority</span>
+          </a>
+          <a routerLink="/ticket_state" routerLinkActive="active" [class.active-item]="isActive('/ticket_state')" class="nav-item sub-item">
+            <mat-icon>flag</mat-icon>
+            <span>Ticket State</span>
+          </a>
+          <a routerLink="/ticket_history" routerLinkActive="active" [class.active-item]="isActive('/ticket_history')" class="nav-item sub-item">
+            <mat-icon>history</mat-icon>
+            <span>Ticket History</span>
+          </a>
+        </div>
+      </mat-expansion-panel>
+      
+      <!-- Individual ticket management items when menu is closed -->
+      <div class="ticket-items-closed" *ngIf="!menuOpen">
+        <a routerLink="/tickets" routerLinkActive="active" [class.active-item]="isActive('/tickets')" class="nav-item" matTooltip="Tickets">
+          <mat-icon>confirmation_number</mat-icon>
+        </a>
+        <a routerLink="/ticket_type" routerLinkActive="active" [class.active-item]="isActive('/ticket_type')" class="nav-item" matTooltip="Ticket Type">
+          <mat-icon>category</mat-icon>
+        </a>
+        <a routerLink="/ticket_priority" routerLinkActive="active" [class.active-item]="isActive('/ticket_priority')" class="nav-item" matTooltip="Ticket Priority">
+          <mat-icon>priority_high</mat-icon>
+        </a>
+        <a routerLink="/ticket_state" routerLinkActive="active" [class.active-item]="isActive('/ticket_state')" class="nav-item" matTooltip="Ticket State">
+          <mat-icon>flag</mat-icon>
+        </a>
+        <a routerLink="/ticket_history" routerLinkActive="active" [class.active-item]="isActive('/ticket_history')" class="nav-item" matTooltip="Ticket History">
+          <mat-icon>history</mat-icon>
+        </a>
+      </div>
+      
+      <a routerLink="/article-list" routerLinkActive="active" [class.active-item]="isActive('/article')" class="nav-item">
+        <mat-icon>article</mat-icon>
+        <span *ngIf="menuOpen">Articles</span>
+      </a>
+      
+      <a routerLink="/users" routerLinkActive="active" [class.active-item]="isActive('/users')" class="nav-item">
+        <mat-icon>people</mat-icon>
+      <span *ngIf="menuOpen">Utilisateurs</span>
+    </a>
+      
+      <a routerLink="/service" routerLinkActive="active" [class.active-item]="isActive('/service')" class="nav-item">
+        <mat-icon>build</mat-icon>
+        <span *ngIf="menuOpen">Service</span>
+      </a>
+      
+      <a routerLink="/queue" routerLinkActive="active" [class.active-item]="isActive('/queue')" class="nav-item">
+        <mat-icon>queue</mat-icon>
+        <span *ngIf="menuOpen">Queue</span>
+    </a>
+  </nav>
+
+    <!-- User Card at Bottom (Horizontal Layout) -->
+    <div class="user-card">
+      <div class="user-info" *ngIf="menuOpen">
+    <div class="user-avatar">
+      <img *ngIf="user?.avatar; else defaultAvatar" [src]="user.avatar" alt="User Avatar" class="avatar-img" />
+      <ng-template #defaultAvatar>
+        <div class="avatar-circle">
+          <mat-icon>account_circle</mat-icon>
+        </div>
+      </ng-template>
+    </div>
+        
+        <div class="user-details">
+          <span class="user-name">{{ user?.name || 'User' }}</span>
+          <button mat-icon-button color="warn" class="logout-btn" (click)="logout()" matTooltip="Logout">
+            <mat-icon>exit_to_app</mat-icon>
+      </button>
+    </div>
+  </div>
+      
+      <!-- User card when menu is closed (shows only avatar) -->
+      <div class="user-info-closed" *ngIf="!menuOpen">
+        <div class="user-avatar">
+          <img *ngIf="user?.avatar; else defaultAvatarClosed" [src]="user.avatar" alt="User Avatar" class="avatar-img" />
+          <ng-template #defaultAvatarClosed>
+            <div class="avatar-circle">
+              <mat-icon>account_circle</mat-icon>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="main-content" [class.menu-closed]="!menuOpen">
     <ng-content></ng-content>
   </div>
-</mat-sidenav-container>
+</div>

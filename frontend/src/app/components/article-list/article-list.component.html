@@ -1,10 +1,126 @@
-<div>
-    <h3>Articles du ticket</h3>
-    <ul>
-        <li *ngFor="let article of articles">
-            <strong>{{ article.aSubject }}</strong><br>
-            <span>{{ article.aBody }}</span>
-            <small>{{ article.createTime }}</small>
-        </li>
-    </ul>
-</div>
+<div class="history-table-container">
+    <!-- Header Section -->
+    <div class="table-header">
+      <div class="header-content">
+        <h2>Gestion des Articles</h2>
+      </div>
+    </div>
+  
+    <!-- Filters Section -->
+    <div class="filters-section">
+      <div class="filters-grid">
+        <div class="info-row">
+          <div class="filter-item">
+            <label>Recherche</label>
+            <input type="text" [(ngModel)]="searchTerm" (input)="applyFilters()" 
+                   placeholder="Rechercher par sujet, ID ticket ou contenu...">
+          </div>
+          <div class="filter-item">
+            <label>ID Ticket</label>
+            <input type="number" [(ngModel)]="ticketIdFilter" (input)="applyFilters()" 
+                   placeholder="Filtrer par ID ticket">
+          </div>
+          <div class="filter-item">
+            <label>Date</label>
+            <input type="date" [(ngModel)]="dateFilter" (change)="applyFilters()">
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Formulaire de création -->
+    <div class="form-section" *ngIf="showForm">
+      <h3>{{ editingArticle ? 'Modifier Article' : 'Nouvel Article' }}</h3>
+      
+      <div class="info-row">
+        <div class="form-group">
+          <label>ID Ticket</label>
+          <input type="number" [(ngModel)]="currentArticle.ticket_id">
+        </div>
+      </div>
+      
+      <div class="info-row">
+        <div class="form-group">
+          <label>Sujet</label>
+          <input type="text" [(ngModel)]="currentArticle.a_subject">
+        </div>
+      </div>
+      
+      <div class="info-row">
+        <div class="form-group">
+          <label>Contenu</label>
+          <textarea [(ngModel)]="currentArticle.a_body" rows="5"></textarea>
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button class="btn-secondary" (click)="cancelEdit()">Annuler</button>
+        <button class="btn-primary" (click)="saveArticle()">
+          {{ editingArticle ? 'Mettre à jour' : 'Créer' }}
+        </button>
+      </div>
+    </div>
+  
+    <!-- Table Section -->
+    <div class="table-section">
+      <div class="table-wrapper">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Sujet</th>
+              <th>ID Ticket</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let article of getPaginatedArticles()" class="history-row">
+              <td>{{ article.id }}</td>
+              <td>
+                <a [routerLink]="['/articles', article.id]" class="article-link">
+                  {{ article.a_subject || 'Sans sujet' }}
+                </a>
+                <div class="article-preview">{{ article.a_body | truncate:100 }}</div>
+              </td>
+              <td>{{ article.ticket_id }}</td>
+              <td class="actions">
+                <button class="action-btn edit" (click)="editArticle(article)" matTooltip="Modifier">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button class="action-btn delete" (click)="deleteArticle(article)" matTooltip="Supprimer">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <!-- Empty State -->
+        <div *ngIf="filteredArticles.length === 0" class="empty-state">
+          <mat-icon>article</mat-icon>
+          <h3>Aucun article trouvé</h3>
+          <p *ngIf="hasFilters">Aucun article ne correspond à vos critères de recherche.</p>
+          <p *ngIf="!hasFilters">Commencez par créer votre premier article.</p>
+          <button *ngIf="hasFilters" class="btn-secondary" (click)="clearFilters()">Effacer les filtres</button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Pagination -->
+    <div class="pagination-section" *ngIf="filteredArticles.length > 0">
+      <div class="pagination-info">
+        Affichage de {{ (currentPage - 1) * pageSize + 1 }} à 
+        {{ Math.min(currentPage * pageSize, filteredArticles.length) }} sur 
+        {{ filteredArticles.length }} articles
+      </div>
+      <div class="pagination-controls">
+        <button class="pagination-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <span class="page-info">{{ currentPage }} / {{ totalPages }}</span>
+        <button class="pagination-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,18 @@
+<div class="entity-form-container mat-elevation-z2">
+  <h2>{{ isEditMode ? 'Modifier le type' : 'Nouveau type' }}</h2>
+  <form [formGroup]="typeForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="name" required />
+      <mat-error *ngIf="typeForm.get('name')?.invalid && typeForm.get('name')?.touched">
+        Le nom est requis.
+      </mat-error>
+    </mat-form-field>
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="typeForm.invalid">
+        {{ isEditMode ? 'Enregistrer' : 'Créer' }}
+      </button>
+      <button mat-button type="button" (click)="cancel()">Annuler</button>
+    </div>
+  </form>
+</div>

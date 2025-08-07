@@ -1,3 +1,8 @@
 
-<app-side-menu *ngIf="isAuthenticated"></app-side-menu>
-<router-outlet></router-outlet>
+<app-side-menu *ngIf="isAuthenticated">
+  <router-outlet></router-outlet>
+</app-side-menu>
+
+<div *ngIf="!isAuthenticated" class="auth-container">
+  <router-outlet></router-outlet>
+</div>

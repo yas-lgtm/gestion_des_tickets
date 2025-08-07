@@ -16,4 +16,16 @@ export class TicketTypeService {
     getTypeDetail(id: number): Observable<TicketType> {
         return this.http.get<TicketType>(`${this.apiUrl}/${id}`);
     }
+
+    createType(type: Partial<TicketType>): Observable<TicketType> {
+        return this.http.post<TicketType>(this.apiUrl, type);
+    }
+
+    updateType(id: number, type: Partial<TicketType>): Observable<TicketType> {
+        return this.http.put<TicketType>(`${this.apiUrl}/${id}`, type);
+    }
+
+    deleteType(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    }
 }

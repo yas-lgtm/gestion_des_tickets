@@ -1,9 +1,90 @@
-<div>
-    <h3>Historique du ticket</h3>
-    <ul>
-        <li *ngFor="let h of history">
-            <strong>{{ h.name }}</strong>
-            <span>{{ h.createTime }}</span>
-        </li>
-    </ul>
+<div class="history-table-container">
+  <!-- Header Section -->
+  <div class="table-header">
+    <div class="header-content">
+      <h2>Historique des Tickets</h2>
+      
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <div class="filters-grid">
+      <div class="filter-item">
+        <label>Recherche</label>
+        <input type="text" [(ngModel)]="searchTerm" (input)="applyFilters()" placeholder="Rechercher par nom, ID ou ticket...">
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="table-section">
+    <div class="table-wrapper">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>Ticket</th>
+            <th>Article</th>
+            <th>Queue</th>
+            <th>Propriétaire</th>
+            <th>Priorité</th>
+            <th>État</th>
+            <th>Créé le</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let history of getPaginatedHistories()" class="history-row">
+            <td>{{ history.id }}</td>
+            <td>{{ history.name }}</td>
+            <td>{{ history.history_type_id }}</td>
+            <td>{{ history.ticket_id }}</td>
+            <td>{{ history.article_id || '-' }}</td>
+            <td>{{ history.queue_id }}</td>
+            <td>{{ history.owner_id }}</td>
+            <td>{{ history.priority_id }}</td>
+            <td>{{ history.state_id }}</td>
+            <td>{{ formatDate(history.create_time) }}</td>
+            <td class="actions">
+              <button class="action-btn view" (click)="viewHistory(history)" matTooltip="Voir">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button class="action-btn edit" (click)="editHistory(history)" matTooltip="Modifier">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button class="action-btn delete" (click)="deleteHistory(history)" matTooltip="Supprimer">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Empty State -->
+      <div *ngIf="filteredHistories.length === 0" class="empty-state">
+        <mat-icon>inbox</mat-icon>
+        <h3>Aucun historique trouvé</h3>
+        <p>Aucun historique ne correspond à vos critères de recherche.</p>
+        <button class="btn-secondary" (click)="clearFilters()">Effacer les filtres</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-section" *ngIf="filteredHistories.length > 0">
+    <div class="pagination-info">
+      Affichage de {{ (currentPage - 1) * pageSize + 1 }} à {{ Math.min(currentPage * pageSize, filteredHistories.length) }} sur {{ filteredHistories.length }} historiques
+    </div>
+    <div class="pagination-controls">
+      <button class="pagination-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <span class="page-info">{{ currentPage }} / {{ totalPages }}</span>
+      <button class="pagination-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  </div>
 </div>
