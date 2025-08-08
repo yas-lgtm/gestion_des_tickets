@@ -1,12 +1,13 @@
-<div class="type-table-container">
+<div class="history-table-container">
   <!-- Header Section -->
   <div class="table-header">
     <div class="header-content">
       <h2>Types de Ticket</h2>
+      <button class="btn-primary" (click)="createType()">
+        <mat-icon>add</mat-icon>
+        Nouveau type
+      </button>
     </div>
-    <div style="height: 16px;"></div>
-    
-    
   </div>
 
   <!-- Filters Section -->
@@ -22,7 +23,7 @@
   <!-- Table Section -->
   <div class="table-section">
     <div class="table-wrapper">
-      <table class="type-table">
+      <table class="history-table">
         <thead>
           <tr>
             <th>ID</th>
@@ -31,7 +32,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let type of getPaginatedTypes()" class="type-row">
+          <tr *ngFor="let type of getPaginatedTypes()" class="history-row">
             <td>{{ type.id }}</td>
             <td>{{ type.name }}</td>
             <td class="actions">

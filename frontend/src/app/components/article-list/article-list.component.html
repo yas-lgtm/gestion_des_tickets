@@ -12,17 +12,17 @@
         <div class="info-row">
           <div class="filter-item">
             <label>Recherche</label>
-            <input type="text" [(ngModel)]="searchTerm" (input)="applyFilters()" 
+            <input type="text" [(ngModel)]="searchTerm" (input)="applyTicketFilters()" 
                    placeholder="Rechercher par sujet, ID ticket ou contenu...">
           </div>
           <div class="filter-item">
             <label>ID Ticket</label>
-            <input type="number" [(ngModel)]="ticketIdFilter" (input)="applyFilters()" 
+            <input type="number" [(ngModel)]="ticketIdFilter" (input)="applyTicketFilters()" 
                    placeholder="Filtrer par ID ticket">
           </div>
           <div class="filter-item">
             <label>Date</label>
-            <input type="date" [(ngModel)]="dateFilter" (change)="applyFilters()">
+            <input type="date" [(ngModel)]="dateFilter" (change)="applyTicketFilters()">
           </div>
         </div>
       </div>
@@ -68,26 +68,43 @@
           <thead>
             <tr>
               <th>ID</th>
-              <th>Sujet</th>
-              <th>ID Ticket</th>
+              <th>TN</th>
+              <th>Titre</th>
+              <th>Queue</th>
+              <th>Lock</th>
+              <th>Type</th>
+              <th>Service</th>
+              <th>SLA</th>
+              <th>Demandeur</th>
+              <th>Responsable</th>
+              <th>Priorité</th>
+              <th>État</th>
+              <th>Validité</th>
+              <th>Créé le</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let article of getPaginatedArticles()" class="history-row">
-              <td>{{ article.id }}</td>
-              <td>
-                <a [routerLink]="['/articles', article.id]" class="article-link">
-                  {{ article.a_subject || 'Sans sujet' }}
-                </a>
-                <div class="article-preview">{{ article.a_body | truncate:100 }}</div>
-              </td>
-              <td>{{ article.ticket_id }}</td>
+            <tr *ngFor="let ticket of getPaginatedTickets()" class="history-row">
+              <td>{{ ticket.id }}</td>
+              <td>{{ ticket.tn }}</td>
+              <td>{{ ticket.title }}</td>
+              <td>{{ ticket.queue_id }}</td>
+              <td>{{ ticket.ticket_lock_id }}</td>
+              <td>{{ ticket.type_id }}</td>
+              <td>{{ ticket.service_id }}</td>
+              <td>{{ ticket.sla_id }}</td>
+              <td>{{ ticket.user_id }}</td>
+              <td>{{ ticket.responsible_user_id }}</td>
+              <td>{{ ticket.ticket_priority_id }}</td>
+              <td>{{ ticket.ticket_state_id }}</td>
+              <td>{{ ticket.valid_id }}</td>
+              <td>{{ ticket.create_time | date:'short' }}</td>
               <td class="actions">
-                <button class="action-btn edit" (click)="editArticle(article)" matTooltip="Modifier">
+                <button class="action-btn edit" (click)="editTicket(ticket)" matTooltip="Modifier">
                   <mat-icon>edit</mat-icon>
                 </button>
-                <button class="action-btn delete" (click)="deleteArticle(article)" matTooltip="Supprimer">
+                <button class="action-btn delete" (click)="deleteTicket(ticket)" matTooltip="Supprimer">
                   <mat-icon>delete</mat-icon>
                 </button>
               </td>
@@ -96,10 +113,11 @@
         </table>
         
         <!-- Empty State -->
-        <div *ngIf="filteredArticles.length === 0" class="empty-state">
+        <div *ngIf="filteredTickets.length === 0" class="empty-state">
           <mat-icon>article</mat-icon>
-          <h3>Aucun article trouvé</h3>
-          <p *ngIf="hasFilters">Aucun article ne correspond à vos critères de recherche.</p>
+          <h3>Aucun ticket trouvé</h3>
+          <p *ngIf="hasFilters">Aucun ticket ne correspond à vos critères de recherche.</p>
+          <p *ngIf="!hasFilters">Commencez par créer votre premier ticket.</p>
           <p *ngIf="!hasFilters">Commencez par créer votre premier article.</p>
           <button *ngIf="hasFilters" class="btn-secondary" (click)="clearFilters()">Effacer les filtres</button>
         </div>
@@ -107,11 +125,11 @@
     </div>
   
     <!-- Pagination -->
-    <div class="pagination-section" *ngIf="filteredArticles.length > 0">
+    <div class="pagination-section" *ngIf="filteredTickets.length > 0">
       <div class="pagination-info">
         Affichage de {{ (currentPage - 1) * pageSize + 1 }} à 
-        {{ Math.min(currentPage * pageSize, filteredArticles.length) }} sur 
-        {{ filteredArticles.length }} articles
+        {{ Math.min(currentPage * pageSize, filteredTickets.length) }} sur 
+        {{ filteredTickets.length }} articles
       </div>
       <div class="pagination-controls">
         <button class="pagination-btn" [disabled]="currentPage === 1" (click)="previousPage()">
