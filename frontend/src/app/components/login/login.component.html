@@ -13,7 +13,10 @@
       </mat-form-field>
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Mot de passe</mat-label>
-        <input matInput type="password" [(ngModel)]="password" name="password" required />
+        <input matInput [type]="hide ? 'password' : 'text'" [(ngModel)]="password" name="password" required />
+        <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="hide ? 'Afficher le mot de passe' : 'Masquer le mot de passe'" [attr.aria-pressed]="!hide">
+          <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
       </mat-form-field>
       <button mat-raised-button color="primary" class="full-width login-btn" type="submit">Se connecter</button>
     </form>

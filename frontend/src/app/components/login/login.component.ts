@@ -11,6 +11,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class LoginComponent {
     username = '';
     password = '';
+    hide = true;
 
     constructor(
         private router: Router,
