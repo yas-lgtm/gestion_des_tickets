@@ -63,4 +63,9 @@ export class UserListComponent implements OnInit {
       this.loadUsers();
     }
   }
+
+  viewUser(user: User) {
+    console.log('Viewing user:', user);
+    // Navigation can be added here when detail view is implemented
+  }
 }

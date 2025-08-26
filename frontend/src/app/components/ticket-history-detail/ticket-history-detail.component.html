@@ -1,0 +1,60 @@
+<div class="history-detail-container" *ngIf="!isLoading; else loading">
+  <div *ngIf="history; else notFound" class="history-card">
+    <div class="card-header">
+      <h2>Détails de l'historique #{{history.id}}</h2>
+      <button mat-icon-button (click)="goBack()" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+    </div>
+
+    <div class="card-content">
+      <div class="detail-row">
+        <div class="detail-label">Nom :</div>
+        <div class="detail-value">{{history.name || 'Non spécifié'}}</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">Type d'historique :</div>
+        <div class="detail-value">{{history.historyTypeId || 'Non spécifié'}}</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">ID du ticket :</div>
+        <div class="detail-value">{{history.ticketId || 'Non spécifié'}}</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">ID de l'article :</div>
+        <div class="detail-value">{{history.articleId || 'Non spécifié'}}</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">Date de création :</div>
+        <div class="detail-value">{{history.createTime | date:'medium'}}</div>
+      </div>
+
+      <div *ngIf="history.description" class="detail-row">
+        <div class="detail-label">Description :</div>
+        <div class="detail-value">{{history.description}}</div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #notFound>
+    <div class="not-found">
+      <mat-icon>error_outline</mat-icon>
+      <p>Historique introuvable</p>
+      <button mat-raised-button color="primary" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Retour à la liste
+      </button>
+    </div>
+  </ng-template>
+</div>
+
+<ng-template #loading>
+  <div class="loading-spinner">
+    <mat-spinner></mat-spinner>
+    <p>Chargement des détails de l'historique...</p>
+  </div>
+</ng-template>

@@ -8,6 +8,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/states")
+@CrossOrigin(origins = "http://localhost:4200")
 public class TicketStateController {
 
     @Autowired

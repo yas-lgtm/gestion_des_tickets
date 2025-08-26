@@ -28,10 +28,7 @@
             <th>Type</th>
             <th>Ticket</th>
             <th>Article</th>
-            <th>Queue</th>
-            <th>Propriétaire</th>
-            <th>Priorité</th>
-            <th>État</th>
+            <th colspan="4">Informations supplémentaires</th>
             <th>Créé le</th>
             <th>Actions</th>
           </tr>
@@ -40,23 +37,14 @@
           <tr *ngFor="let history of getPaginatedHistories()" class="history-row">
             <td>{{ history.id }}</td>
             <td>{{ history.name }}</td>
-            <td>{{ history.history_type_id }}</td>
-            <td>{{ history.ticket_id }}</td>
-            <td>{{ history.article_id || '-' }}</td>
-            <td>{{ history.queue_id }}</td>
-            <td>{{ history.owner_id }}</td>
-            <td>{{ history.priority_id }}</td>
-            <td>{{ history.state_id }}</td>
-            <td>{{ formatDate(history.create_time) }}</td>
+            <td>{{ history.historyTypeId }}</td>
+            <td>{{ history.ticketId }}</td>
+            <td>{{ history.articleId || '-' }}</td>
+            <td colspan="4">-</td>
+            <td>{{ history.createTime }}</td>
             <td class="actions">
               <button class="action-btn view" (click)="viewHistory(history)" matTooltip="Voir">
                 <mat-icon>visibility</mat-icon>
-              </button>
-              <button class="action-btn edit" (click)="editHistory(history)" matTooltip="Modifier">
-                <mat-icon>edit</mat-icon>
-              </button>
-              <button class="action-btn delete" (click)="deleteHistory(history)" matTooltip="Supprimer">
-                <mat-icon>delete</mat-icon>
               </button>
             </td>
           </tr>
@@ -75,7 +63,7 @@
   <!-- Pagination -->
   <div class="pagination-section" *ngIf="filteredHistories.length > 0">
     <div class="pagination-info">
-      Affichage de {{ (currentPage - 1) * pageSize + 1 }} à {{ Math.min(currentPage * pageSize, filteredHistories.length) }} sur {{ filteredHistories.length }} historiques
+      Affichage de {{ (currentPage - 1) * pageSize + 1 }} à {{ (currentPage * pageSize> filteredHistories.length)? currentPage * pageSize : filteredHistories.length }} sur {{ filteredHistories.length }} historiques
     </div>
     <div class="pagination-controls">
       <button class="pagination-btn" [disabled]="currentPage === 1" (click)="previousPage()">

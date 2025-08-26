@@ -1,0 +1,54 @@
+<div class="priority-container">
+  <div class="header">
+    <h2>Priorités des Tickets</h2>
+  </div>
+
+  <div class="content" *ngIf="!loading && !error">
+    <table class="priority-table" *ngIf="priorities.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Niveau</th>
+          <th>Statut</th>
+          <th>Date de création</th>
+          <th>Créé par</th>
+          <th>Dernière modification</th>
+          <th>Modifié par</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let priority of priorities">
+          <td>{{priority.id}}</td>
+          <td>
+            <span class="priority-badge" [class]="getPriorityClass(priority.name)">
+              {{priority.name}}
+            </span>
+          </td>
+          <td>
+            <span class="status-badge" [class.active]="priority.validId === 1">
+              {{priority.validId === 1 ? 'Actif' : 'Inactif'}}
+            </span>
+          </td>
+          <td>{{formatDate(priority.createTime)}}</td>
+          <td>{{priority.createBy || 'N/A'}}</td>
+          <td>{{formatDate(priority.changeTime)}}</td>
+          <td>{{priority.changeBy || 'N/A'}}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="no-priorities" *ngIf="priorities.length === 0">
+      <p>Aucune priorité trouvée</p>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Chargement des priorités...</p>
+  </div>
+
+  <div class="error" *ngIf="error">
+    <p>{{error}}</p>
+    <button mat-raised-button color="primary" (click)="loadPriorities()">Réessayer</button>
+  </div>
+</div>

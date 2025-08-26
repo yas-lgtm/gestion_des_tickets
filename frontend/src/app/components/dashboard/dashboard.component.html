@@ -72,14 +72,14 @@
                 <span class="ticket-subject">{{ ticket.title || 'Sujet non défini' }}</span>
               </div>
               <div class="ticket-meta">
-                <span class="ticket-priority" [class]="getPriorityClass(ticket.ticket_priority_id)">
-                  {{ getPriorityName(ticket.ticket_priority_id) }}
+                <span class="ticket-priority" [class]="getPriorityClass(ticket.ticketPriorityId)">
+                  {{ getPriorityName(ticket.ticketPriorityId) }}
                 </span>
-                <span class="ticket-date">{{ formatDate(ticket.create_time) }}</span>
+                <span class="ticket-date">{{ formatDate(ticket.createTime) }}</span>
               </div>
             </div>
-            <div class="ticket-status" [class]="getStatusClass(ticket.ticket_state_id)">
-              {{ getStatusName(ticket.ticket_state_id) }}
+            <div class="ticket-status" [class]="getStatusClass(ticket.ticketStateId)">
+              {{ getStatusName(ticket.ticketStateId) }}
             </div>
           </div>
           <div *ngIf="getRecentTickets().length === 0" class="empty-state">
@@ -97,7 +97,7 @@
         <div class="actions-grid">
           <button class="action-btn" routerLink="/tickets">
             <mat-icon>add_circle</mat-icon>
-            <span>Créer Ticket</span>
+            <span>Consulter tickets</span>
           </button>
           <button class="action-btn" routerLink="/ticket_type">
             <mat-icon>category</mat-icon>

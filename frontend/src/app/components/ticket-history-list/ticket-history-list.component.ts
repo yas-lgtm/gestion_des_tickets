@@ -15,38 +15,52 @@ export class TicketHistoryListComponent implements OnInit {
   pageSize: number = 10;
   totalPages: number = 1;
   searchTerm: string = '';
-  Math = Math;
+  isLoading: boolean = false;
+  errorMessage: string | null = null;
 
-  constructor(private historyService: TicketHistoryService, private router: Router) {}
+  constructor(
+    private historyService: TicketHistoryService,
+    private router: Router
+  ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.loadHistories();
   }
 
-  loadHistories() {
-    this.historyService.getTicketHistories({ page: 0, size: 1000 }).subscribe(data => {
-      this.histories = data.content || data;
-      this.applyFilters();
+  loadHistories(): void {
+    this.isLoading = true;
+    this.errorMessage = null;
+
+    this.historyService.getTicketHistories({ page: 0, size: 1000 }).subscribe({
+      next: (response) => {
+        this.histories = Array.isArray(response) ? response : response.content;
+        this.applyFilters();
+        this.isLoading = false;
+      },
+      error: (error) => {
+        this.errorMessage = 'Failed to load ticket histories. Please try again later.';
+        this.isLoading = false;
+        console.error('Error loading histories:', error);
+      }
     });
   }
 
-  applyFilters() {
-    this.filteredHistories = this.histories.filter(h => {
-      if (this.searchTerm) {
-        const search = this.searchTerm.toLowerCase();
-        return (
-          h.name.toLowerCase().includes(search) ||
-          h.id.toString().includes(search) ||
-          h.ticket_id.toString().includes(search)
-        );
-      }
-      return true;
-    });
+  applyFilters(): void {
+    if (!this.searchTerm.trim()) {
+      this.filteredHistories = [...this.histories];
+    } else {
+      const search = this.searchTerm.toLowerCase().trim();
+      this.filteredHistories = this.histories.filter(h => 
+        (h.name?.toLowerCase().includes(search)) ||
+        (h.id?.toString().includes(search)) ||
+        (h.ticketId?.toString().includes(search))
+      );
+    }
     this.currentPage = 1;
     this.calculatePagination();
   }
 
-  clearFilters() {
+  clearFilters(): void {
     this.searchTerm = '';
     this.applyFilters();
   }
@@ -60,11 +74,10 @@ export class TicketHistoryListComponent implements OnInit {
 
   getPaginatedHistories(): TicketHistory[] {
     const startIndex = (this.currentPage - 1) * this.pageSize;
-    const endIndex = startIndex + this.pageSize;
-    return this.filteredHistories.slice(startIndex, endIndex);
+    return this.filteredHistories.slice(startIndex, startIndex + this.pageSize);
   }
 
-  previousPage() {
+ previousPage() {
     if (this.currentPage > 1) {
       this.currentPage--;
     }
@@ -76,18 +89,21 @@ export class TicketHistoryListComponent implements OnInit {
     }
   }
 
-  viewHistory(history: TicketHistory) {
-    this.router.navigate(['/ticket_history', history.id]);
+  viewHistory(history: TicketHistory): void {
+    // Naviguer vers la page de détail de l'historique
+    this.router.navigate(['/ticket-history', history.id]);
   }
 
-  editHistory(history: TicketHistory) {
-    this.router.navigate(['/ticket_history', history.id, 'edit']);
-  }
-
-  deleteHistory(history: TicketHistory) {
+  deleteHistory(history: TicketHistory): void {
     if (confirm(`Êtes-vous sûr de vouloir supprimer l'historique #${history.id} ?`)) {
-      this.historyService.deleteTicketHistory(history.id).subscribe(() => {
-        this.loadHistories();
+      this.historyService.deleteTicketHistory(history.id).subscribe({
+        next: () => {
+          this.loadHistories();
+        },
+        error: (error) => {
+          console.error('Error deleting history:', error);
+          alert('Failed to delete ticket history');
+        }
       });
     }
   }

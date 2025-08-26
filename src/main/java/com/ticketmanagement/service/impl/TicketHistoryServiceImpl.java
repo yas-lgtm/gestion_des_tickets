@@ -29,7 +29,12 @@ public class TicketHistoryServiceImpl implements TicketHistoryService {
 
     private TicketHistoryDTO toDTO(TicketHistory th) {
         TicketHistoryDTO dto = new TicketHistoryDTO();
-        // ...mapping des champs...
+        dto.setId(th.getId());
+        dto.setName(th.getName());
+        dto.setTicketId(th.getTicketId());
+        dto.setArticleId(th.getArticleId());
+        dto.setHistoryTypeId(th.getHistoryTypeId());
+        dto.setCreateTime(th.getCreateTime());
         return dto;
     }
 }

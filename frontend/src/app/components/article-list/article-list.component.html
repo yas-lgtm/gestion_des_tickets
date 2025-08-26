@@ -101,11 +101,8 @@
               <td>{{ ticket.valid_id }}</td>
               <td>{{ ticket.create_time | date:'short' }}</td>
               <td class="actions">
-                <button class="action-btn edit" (click)="editTicket(ticket)" matTooltip="Modifier">
-                  <mat-icon>edit</mat-icon>
-                </button>
-                <button class="action-btn delete" (click)="deleteTicket(ticket)" matTooltip="Supprimer">
-                  <mat-icon>delete</mat-icon>
+                <button class="action-btn view" (click)="viewTicket(ticket)" matTooltip="Voir">
+                  <mat-icon>visibility</mat-icon>
                 </button>
               </td>
             </tr>

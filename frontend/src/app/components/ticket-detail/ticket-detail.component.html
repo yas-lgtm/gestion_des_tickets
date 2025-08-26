@@ -1,11 +1,56 @@
-<div *ngIf="ticket">
-    <h2>Détail du ticket {{ ticket.tn }}</h2>
-    <ul>
-        <li><strong>Titre:</strong> {{ ticket.title }}</li>
-        <li><strong>File:</strong> {{ ticket.queueId }}</li>
-        <li><strong>Priorité:</strong> {{ ticket.ticketPriorityId }}</li>
-        <li><strong>État:</strong> {{ ticket.ticketStateId }}</li>
-        <li><strong>Jours ouvrés:</strong> {{ ticket.businessDays }}</li>
-        <!-- ...autres champs... -->
-    </ul>
-</div>           
+<div class="ticket-detail-container">
+  <div class="ticket-card">
+    <div class="ticket-header">
+      <div class="ticket-id">
+        <span class="label">Ticket #</span>
+        <span class="value">{{ticket?.id}}</span>
+        <span class="tn">({{ticket?.tn}})</span>
+      </div>
+      <div class="status-badge" [ngClass]="getStatusClass(ticket?.ticketStateId)">
+        {{getStatusName(ticket?.ticketStateId)}}
+      </div>
+    </div>
+
+    <div class="ticket-body">
+      <div class="ticket-title">
+        <h2>{{ticket?.title || 'Sans titre'}}</h2>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">File</span>
+          <span class="value">{{getQueueName(ticket?.queueId)}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Priorité</span>
+          <span class="value priority-badge" [ngClass]="getPriorityClass(ticket?.ticketPriorityId)">
+            {{getPriorityName(ticket?.ticketPriorityId)}}
+          </span>
+        </div>
+        <div class="info-item">
+          <span class="label">Type</span>
+          <span class="value">{{getTypeName(ticket?.typeId)}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Créé le</span>
+          <span class="value">{{formatDate(ticket?.createTime)}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Dernière modification</span>
+          <span class="value">{{formatDate(ticket?.changeTime)}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Temps de traitement</span>
+          <span class="value">{{ticket?.businessDays}} jours ouvrables</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-actions">
+      <button class="action-btn return" (click)="goBack()" matTooltip="Retour">
+        <mat-icon>arrow_back</mat-icon>
+        <span>Retour à la liste</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -7,6 +7,7 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { AuthGuard } from './guards/auth.guard';
 import { LoginComponent } from './components/login/login.component';
 import { TicketHistoryListComponent } from './components/ticket-history-list/ticket-history-list.component';
+import { TicketHistoryDetailComponent } from './components/ticket-history-detail/ticket-history-detail.component';
 import { TicketTypeListComponent } from './components/ticket-type-list/ticket-type-list.component';
 import { TicketTypeFormComponent } from './components/ticket-type-form/ticket-type-form.component';
 import { TicketStateListComponent } from './components/ticket-state-list/ticket-state-list.component';
@@ -31,6 +32,7 @@ const routes: Routes = [
     { path: 'stats', component: StatsComponent, canActivate: [AuthGuard] },
     { path: 'login', component: LoginComponent },
     { path: 'ticket_history', component: TicketHistoryListComponent, canActivate: [AuthGuard] },
+    { path: 'ticket-history/:id', component: TicketHistoryDetailComponent, canActivate: [AuthGuard] },
     { path: 'ticket_type', component: TicketTypeListComponent },
     { path: 'ticket_type/new', component: TicketTypeFormComponent },
     { path: 'ticket_type/:id/edit', component: TicketTypeFormComponent },

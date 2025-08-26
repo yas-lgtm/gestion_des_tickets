@@ -1,0 +1,100 @@
+.priority-container {
+  padding: 24px;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  font-size: 1.8rem;
+  color: #232946;
+  margin: 0;
+}
+
+.content {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.priority-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.priority-table th,
+.priority-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.priority-table th {
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #232946;
+}
+
+.priority-table tr:hover {
+  background: #f8f9fa;
+}
+
+.priority-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.high-priority {
+  background: #ffe5e5;
+  color: #dc3545;
+}
+
+.medium-priority {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.low-priority {
+  background: #e8f5e9;
+  color: #28a745;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  background: #dc3545;
+  color: white;
+}
+
+.status-badge.active {
+  background: #28a745;
+}
+
+.no-priorities,
+.loading,
+.error {
+  padding: 32px;
+  text-align: center;
+  color: #666;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.error {
+  color: #dc3545;
+}
+
+.error button {
+  margin-top: 16px;
+}

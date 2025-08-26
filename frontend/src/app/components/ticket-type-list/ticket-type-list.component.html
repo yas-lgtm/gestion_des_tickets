@@ -3,10 +3,7 @@
   <div class="table-header">
     <div class="header-content">
       <h2>Types de Ticket</h2>
-      <button class="btn-primary" (click)="createType()">
-        <mat-icon>add</mat-icon>
-        Nouveau type
-      </button>
+     
     </div>
   </div>
 
@@ -36,11 +33,8 @@
             <td>{{ type.id }}</td>
             <td>{{ type.name }}</td>
             <td class="actions">
-              <button class="action-btn edit" (click)="editType(type)" matTooltip="Modifier">
-                <mat-icon>edit</mat-icon>
-              </button>
-              <button class="action-btn delete" (click)="deleteType(type)" matTooltip="Supprimer">
-                <mat-icon>delete</mat-icon>
+              <button class="action-btn view" (click)="viewType(type)" matTooltip="Voir">
+                <mat-icon>visibility</mat-icon>
               </button>
             </td>
           </tr>
@@ -59,7 +53,7 @@
   <!-- Pagination -->
   <div class="pagination-section" *ngIf="filteredTypes.length > 0">
     <div class="pagination-info">
-      Affichage de {{ (currentPage - 1) * pageSize + 1 }} à {{ Math.min(currentPage * pageSize, filteredTypes.length) }} sur {{ filteredTypes.length }} types
+      Affichage de {{ (currentPage - 1) * pageSize + 1 }} à {{ getLastItemIndex() }} sur {{ filteredTypes.length }} types
     </div>
     <div class="pagination-controls">
       <button class="pagination-btn" [disabled]="currentPage === 1" (click)="previousPage()">

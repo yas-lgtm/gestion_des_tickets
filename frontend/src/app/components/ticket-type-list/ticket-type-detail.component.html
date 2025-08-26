@@ -1,0 +1,31 @@
+<div class="type-detail-container">
+  <div class="type-card">
+    <div class="type-header">
+      <div class="type-id">
+        <span class="label">Type #</span>
+        <span class="value">{{data.type.id}}</span>
+      </div>
+    </div>
+
+    <div class="type-body">
+      <div class="type-title">
+        <h2>{{data.type.name}}</h2>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Nom</span>
+          <span class="value">{{data.type.name}}</span>
+        </div>
+        <!-- Add more type details here if needed -->
+      </div>
+    </div>
+
+    <div class="type-actions">
+      <button class="action-btn return" (click)="close()" matTooltip="Fermer">
+        <mat-icon>close</mat-icon>
+        <span>Fermer</span>
+      </button>
+    </div>
+  </div>
+</div>

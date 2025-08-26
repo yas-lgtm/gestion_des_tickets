@@ -182,18 +182,4 @@ export class ArticleListComponent implements OnInit {
     }
   }
 
-  editTicket(ticket: any): void {
-    this.currentTicket = { ...ticket };
-    this.editingTicket = true;
-    this.showForm = true;
-  }
-
-  deleteTicket(ticket: any): void {
-    if (confirm('Êtes-vous sûr de vouloir supprimer ce ticket ?')) {
-      this.ticketService.deleteTicket(ticket.id).subscribe({
-        next: () => this.loadTickets(),
-        error: (err) => console.error('Erreur lors de la suppression', err)
-      });
-    }
-  }
 }

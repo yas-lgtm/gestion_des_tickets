@@ -46,12 +46,22 @@ export class TicketStateFormComponent implements OnInit {
     if (this.stateForm.invalid) return;
     const stateData = this.stateForm.value;
     if (this.isEditMode && this.stateId) {
-      this.stateService.updateState(this.stateId, stateData).subscribe(() => {
-        this.router.navigate(['/ticket_state']);
+      this.stateService.updateState(this.stateId, stateData).subscribe({
+        next: () => {
+          this.router.navigate(['/ticket_state']);
+        },
+        error: (error) => {
+          console.error('Erreur lors de la mise à jour de l\'état', error);
+        }
       });
     } else {
-      this.stateService.createState(stateData).subscribe(() => {
-        this.router.navigate(['/ticket_state']);
+      this.stateService.createState(stateData).subscribe({
+        next: () => {
+          this.router.navigate(['/ticket_state']);
+        },
+        error: (error) => {
+          console.error('Erreur lors de la création de l\'état', error);
+        }
       });
     }
   }

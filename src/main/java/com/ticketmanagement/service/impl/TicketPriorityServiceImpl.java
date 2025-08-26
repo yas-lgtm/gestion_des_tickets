@@ -30,7 +30,12 @@ public class TicketPriorityServiceImpl implements TicketPriorityService {
         TicketPriorityDTO dto = new TicketPriorityDTO();
         dto.setId(priority.getId());
         dto.setName(priority.getName());
-        // ...map other fields if needed...
+        dto.setValidId(priority.getValidId());
+        dto.setCreateTime(priority.getCreateTime());
+        dto.setCreateBy(priority.getCreateBy());
+        dto.setChangeTime(priority.getChangeTime());
+        dto.setChangeBy(priority.getChangeBy());
         return dto;
     }
+
 }

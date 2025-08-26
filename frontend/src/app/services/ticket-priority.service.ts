@@ -5,7 +5,7 @@ import { TicketPriority } from '../models/ticket-priority.model';
 
 @Injectable({ providedIn: 'root' })
 export class TicketPriorityService {
-    private apiUrl = '/api/priorities';
+    private apiUrl = 'http://localhost:8080/api/priorities';
 
     constructor(private http: HttpClient) {}
 

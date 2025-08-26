@@ -5,7 +5,7 @@ import { TicketType } from '../models/ticket-type.model';
 
 @Injectable({ providedIn: 'root' })
 export class TicketTypeService {
-    private apiUrl = '/api/types';
+    private apiUrl ='http://localhost:8080/api/types';
 
     constructor(private http: HttpClient) {}
 

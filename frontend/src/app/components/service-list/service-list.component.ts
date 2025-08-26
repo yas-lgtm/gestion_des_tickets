@@ -62,4 +62,13 @@ export class ServiceListComponent implements OnInit {
       this.loadServices();
     }
   }
+
+  getLastItemIndex(): number {
+    return Math.min(this.currentPage * this.pageSize, this.filteredServices.length);
+  }
+
+  viewService(service: Service) {
+    console.log('Viewing service:', service);
+    // Navigation can be added here when detail view is implemented
+  }
 }

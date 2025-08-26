@@ -5,7 +5,7 @@ import { Users } from '../models/users.model';
 
 @Injectable({ providedIn: 'root' })
 export class UsersService {
-    private apiUrl = '/api/users';
+    private apiUrl = 'http://localhost:8080/api/users';
 
     constructor(private http: HttpClient) {}
 

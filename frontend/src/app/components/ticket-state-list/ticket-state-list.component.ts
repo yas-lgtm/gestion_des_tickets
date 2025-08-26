@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 import { TicketStateService } from '../../services/ticket-state.service';
 import { TicketState } from '../../models/ticket-state.model';
-import { Router } from '@angular/router';
+import { TicketStateDetailComponent } from './ticket-state-detail.component';
 
 @Component({
   selector: 'app-ticket-state-list',
@@ -17,7 +19,11 @@ export class TicketStateListComponent implements OnInit {
   totalPages: number = 1;
   Math = Math;
 
-  constructor(private stateService: TicketStateService, private router: Router) {}
+  constructor(
+    private stateService: TicketStateService, 
+    private router: Router,
+    private dialog: MatDialog
+  ) {}
 
   ngOnInit() {
     this.loadStates();
@@ -74,19 +80,50 @@ export class TicketStateListComponent implements OnInit {
     }
   }
 
-  createState() {
-    this.router.navigate(['/ticket_state/new']);
+  getLastItemIndex(): number {
+    return Math.min(this.currentPage * this.pageSize, this.filteredStates.length);
+  }
+
+  viewState(state: TicketState) {
+    const dialogRef = this.dialog.open(TicketStateDetailComponent, {
+      width: '600px',
+      maxHeight: '90vh',
+      data: { state: state },
+      panelClass: 'state-detail-dialog'
+    });
+  }
+
+  addState() {
+    console.log('Bouton Ajouter cliqué');
+    this.router.navigate(['/ticket_state/new']).then(success => {
+      console.log('Navigation vers /ticket_state/new', success ? 'réussie' : 'échouée');
+    }).catch(error => {
+      console.error('Erreur lors de la navigation:', error);
+    });
   }
 
   editState(state: TicketState) {
-    this.router.navigate(['/ticket_state', state.id, 'edit']);
+    console.log('Bouton Modifier cliqué pour l\'état:', state);
+    this.router.navigate(['/ticket_state', state.id, 'edit']).then(success => {
+      console.log(`Navigation vers /ticket_state/${state.id}/edit`, success ? 'réussie' : 'échouée');
+    }).catch(error => {
+      console.error('Erreur lors de la navigation:', error);
+    });
   }
 
   deleteState(state: TicketState) {
-    if (confirm(`Êtes-vous sûr de vouloir supprimer l'état #${state.id} ?`)) {
-      this.stateService.deleteState(state.id).subscribe(() => {
-        this.loadStates();
+    console.log('Bouton Supprimer cliqué pour l\'état:', state);
+    if (confirm('Êtes-vous sûr de vouloir supprimer cet état ?')) {
+      console.log('Suppression de l\'état avec ID:', state.id);
+      this.stateService.deleteState(state.id).subscribe({
+        next: () => {
+          console.log('État supprimé avec succès');
+          this.loadStates();
+        },
+        error: (error) => {
+          console.error('Erreur lors de la suppression de l\'état', error);
+        }
       });
     }
   }
-} 
+}

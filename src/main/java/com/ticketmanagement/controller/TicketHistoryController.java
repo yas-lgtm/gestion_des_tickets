@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/ticket-history")
+@CrossOrigin(origins = "http://localhost:4200")
 public class TicketHistoryController {
 
     @Autowired
@@ -15,7 +16,7 @@ public class TicketHistoryController {
 
     @GetMapping
     public Page<TicketHistoryDTO> getHistoryByTicketId(
-        @RequestParam Long ticketId,
+        @RequestParam(required = false) Long ticketId,
         @RequestParam(defaultValue = "0") int page,
         @RequestParam(defaultValue = "20") int size
     ) {

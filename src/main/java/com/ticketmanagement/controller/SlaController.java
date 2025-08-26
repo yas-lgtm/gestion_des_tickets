@@ -8,6 +8,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/slas")
+@CrossOrigin(origins = "http://localhost:4200")
 public class SlaController {
 
     @Autowired

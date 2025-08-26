@@ -39,12 +39,8 @@
             <td>{{ user.valid_id }}</td>
             <td>{{ user.create_time | date:'short' }}</td>
             <td class="actions">
-              <!-- CRUD actions: edit/delete to be implemented -->
-              <button class="action-btn edit" matTooltip="Modifier">
-                <mat-icon>edit</mat-icon>
-              </button>
-              <button class="action-btn delete" matTooltip="Supprimer">
-                <mat-icon>delete</mat-icon>
+              <button class="action-btn view" (click)="viewUser(user)" matTooltip="Voir">
+                <mat-icon>visibility</mat-icon>
               </button>
             </td>
           </tr>

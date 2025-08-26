@@ -5,7 +5,7 @@ import { TicketState } from '../models/ticket-state.model';
 
 @Injectable({ providedIn: 'root' })
 export class TicketStateService {
-    private apiUrl = '/api/states';
+    private apiUrl = 'http://localhost:8080/api/states';
 
     constructor(private http: HttpClient) {}
 

@@ -24,8 +24,6 @@
           <tr>
             <th>ID</th>
             <th>Nom</th>
-            <th>Couleur</th>
-            <th>Ordre</th>
             <th>Créé le</th>
             <th>Modifié le</th>
             <th>Actions</th>
@@ -35,22 +33,11 @@
           <tr *ngFor="let priority of getPaginatedPriorities()" class="history-row">
             <td>{{ priority.id }}</td>
             <td>{{ priority.name }}</td>
-            <td>
-              <span class="color-badge" [style.background-color]="priority.color"></span>
-              {{ priority.color }}
-            </td>
-            <td>{{ priority.order }}</td>
-            <td>{{ formatDate(priority.created_at) }}</td>
-            <td>{{ formatDate(priority.updated_at) }}</td>
+            <td>{{ formatDate(priority.createTime) }}</td>
+            <td>{{ formatDate(priority.changeTime) }}</td>
             <td class="actions">
               <button class="action-btn view" (click)="viewPriority(priority)" matTooltip="Voir">
                 <mat-icon>visibility</mat-icon>
-              </button>
-              <button class="action-btn edit" (click)="editPriority(priority)" matTooltip="Modifier">
-                <mat-icon>edit</mat-icon>
-              </button>
-              <button class="action-btn delete" (click)="deletePriority(priority)" matTooltip="Supprimer">
-                <mat-icon>delete</mat-icon>
               </button>
             </td>
           </tr>

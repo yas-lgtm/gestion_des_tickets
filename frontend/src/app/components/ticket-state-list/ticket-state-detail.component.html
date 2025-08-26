@@ -1,0 +1,37 @@
+<div class="state-detail-container">
+  <div class="state-card">
+    <div class="state-header">
+      <div class="state-id">
+        <span class="label">État #</span>
+        <span class="value">{{data.state.id}}</span>
+      </div>
+      <div class="status-badge" [ngClass]="getStatusClass()">
+        {{getStatusName()}}
+      </div>
+    </div>
+
+    <div class="state-body">
+      <div class="state-title">
+        <h2>{{data.state.name}}</h2>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Nom</span>
+          <span class="value">{{data.state.name}}</span>
+        </div>
+        <div class="info-item" *ngIf="data.state.comments">
+          <span class="label">Commentaires</span>
+          <span class="value description">{{data.state.comments}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-actions">
+      <button class="action-btn return" (click)="close()" matTooltip="Fermer">
+        <mat-icon>close</mat-icon>
+        <span>Fermer</span>
+      </button>
+    </div>
+  </div>
+</div>

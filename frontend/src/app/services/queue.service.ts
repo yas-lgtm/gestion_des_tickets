@@ -5,7 +5,7 @@ import { Queue } from '../models/queue.model';
 
 @Injectable({ providedIn: 'root' })
 export class QueueService {
-    private apiUrl = '/api/queues';
+    private apiUrl = 'http://localhost:8080/api/queues';
 
     constructor(private http: HttpClient) {}
 

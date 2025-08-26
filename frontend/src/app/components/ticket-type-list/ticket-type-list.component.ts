@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { TicketTypeService } from '../../services/ticket-type.service';
 import { TicketType } from '../../models/ticket-type.model';
 import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { TicketTypeDetailComponent } from './ticket-type-detail.component';
 
 @Component({
   selector: 'app-ticket-type-list',
@@ -17,7 +19,11 @@ export class TicketTypeListComponent implements OnInit {
   totalPages: number = 1;
   Math = Math;
 
-  constructor(private typeService: TicketTypeService, private router: Router) {}
+  constructor(
+    private typeService: TicketTypeService,
+    private router: Router,
+    private dialog: MatDialog
+  ) {}
 
   ngOnInit() {
     this.loadTypes();
@@ -72,19 +78,16 @@ export class TicketTypeListComponent implements OnInit {
     }
   }
 
-  createType() {
-    this.router.navigate(['/ticket_type/new']);
+  getLastItemIndex(): number {
+    return Math.min(this.currentPage * this.pageSize, this.filteredTypes.length);
   }
 
-  editType(type: TicketType) {
-    this.router.navigate(['/ticket_type', type.id, 'edit']);
-  }
-
-  deleteType(type: TicketType) {
-    if (confirm(`Êtes-vous sûr de vouloir supprimer le type #${type.id} ?`)) {
-      this.typeService.deleteType(type.id).subscribe(() => {
-        this.loadTypes();
-      });
-    }
+  viewType(type: TicketType) {
+    const dialogRef = this.dialog.open(TicketTypeDetailComponent, {
+      width: '600px',
+      maxHeight: '90vh',
+      data: { type: type },
+      panelClass: 'type-detail-dialog'
+    });
   }
 } 

@@ -56,19 +56,19 @@ export class DashboardComponent implements OnInit {
   // Méthodes pour les statistiques
   getPendingTickets(): number {
     return this.tickets.filter(ticket =>
-      this.getStatusName(ticket.ticket_state_id) === 'En Attente'
+      this.getStatusName(ticket.ticketStateId) === 'En Attente'
     ).length;
   }
 
   getResolvedTickets(): number {
     return this.tickets.filter(ticket =>
-      this.getStatusName(ticket.ticket_state_id) === 'Résolu'
+      this.getStatusName(ticket.ticketStateId) === 'Résolu'
     ).length;
   }
 
   getRecentTickets(): Ticket[] {
     return this.tickets
-      .sort((a, b) => new Date(b.create_time).getTime() - new Date(a.create_time).getTime())
+      .sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime())
       .slice(0, 5);
   }
 
@@ -152,9 +152,9 @@ export class DashboardComponent implements OnInit {
 
   applyFilter() {
     this.filteredTickets = this.tickets.filter(t =>
-      (!this.selectedStateId || t.ticket_state_id === this.selectedStateId) &&
-      (!this.selectedPriorityId || t.ticket_priority_id === this.selectedPriorityId) &&
-      (!this.selectedTypeId || t.type_id === this.selectedTypeId)
+      (!this.selectedStateId || t.ticketStateId === this.selectedStateId) &&
+      (!this.selectedPriorityId || t.ticketPriorityId === this.selectedPriorityId) &&
+      (!this.selectedTypeId || t.typeId === this.selectedTypeId)
     );
     this.calculateStats();
   }
@@ -162,17 +162,17 @@ export class DashboardComponent implements OnInit {
   calculateStats() {
     if (!this.filteredTickets.length) return;
     
-    // Temps d'attente : différence entre create_time et change_time (en heures)
+    // Temps d'attente : différence entre createTime et changeTime (en heures)
     const waitTimes = this.filteredTickets.map(t => {
-      const created = new Date(t.create_time).getTime();
-      const changed = new Date(t.change_time).getTime();
+      const created = new Date(t.createTime).getTime();
+      const changed = new Date(t.changeTime).getTime();
       return Math.max(0, (changed - created) / (1000 * 60 * 60));
     });
     
-    // Temps de traitement : calcul basé sur create_time et change_time
+    // Temps de traitement : calcul basé sur createTime et changeTime
     const processTimes = this.filteredTickets.map(t => {
-      const created = new Date(t.create_time).getTime();
-      const changed = new Date(t.change_time).getTime();
+      const created = new Date(t.createTime).getTime();
+      const changed = new Date(t.changeTime).getTime();
       return Math.ceil((changed - created) / (1000 * 60 * 60 * 24));
     });
     
@@ -181,16 +181,16 @@ export class DashboardComponent implements OnInit {
     
     // Respect des délais SLA : tickets avec temps de traitement <= 2 jours (exemple SLA)
     this.stats.slaRespect = Math.round(100 * this.filteredTickets.filter(t => {
-      const created = new Date(t.create_time).getTime();
-      const changed = new Date(t.change_time).getTime();
+      const created = new Date(t.createTime).getTime();
+      const changed = new Date(t.changeTime).getTime();
       const processDays = Math.ceil((changed - created) / (1000 * 60 * 60 * 24));
       return processDays <= 2;
     }).length / this.filteredTickets.length);
     
     // Type le plus fréquent
     const typeCounts = this.filteredTickets.reduce((acc, t) => {
-      if (t.type_id) {
-        acc[t.type_id] = (acc[t.type_id] || 0) + 1;
+      if (t.typeId) {
+        acc[t.typeId] = (acc[t.typeId] || 0) + 1;
       }
       return acc;
     }, {} as {[key:number]:number});
@@ -200,9 +200,9 @@ export class DashboardComponent implements OnInit {
     this.stats.mostFrequentType = mostFrequentType ? mostFrequentType.name : '';
     
     // Durée moyenne pour le type le plus fréquent
-    const typeProcessTimes = this.filteredTickets.filter(t => t.type_id === +mostFrequentTypeId).map(t => {
-      const created = new Date(t.create_time).getTime();
-      const changed = new Date(t.change_time).getTime();
+    const typeProcessTimes = this.filteredTickets.filter(t => t.typeId === +mostFrequentTypeId).map(t => {
+      const created = new Date(t.createTime).getTime();
+      const changed = new Date(t.changeTime).getTime();
       return Math.ceil((changed - created) / (1000 * 60 * 60 * 24));
     });
     this.stats.avgTypeProcessTime = typeProcessTimes.length ? Math.round(typeProcessTimes.reduce((a,b)=>a+b,0)/typeProcessTimes.length) : 0;

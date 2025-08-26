@@ -3,11 +3,17 @@
   <aside class="side-menu" [class.closed]="!menuOpen">
     <!-- Menu Header -->
     <div class="menu-header">
-      <div class="menu-title" *ngIf="menuOpen">
-        <mat-icon>dashboard</mat-icon>
-        <span>Dashboard</span>
+      <!-- Logo affiché selon l'état du menu -->
+      <div class="menu-title">
+        <img 
+          src="assets/m2mlogo.png" 
+          alt="M2M Logo" 
+          width="40"
+          [ngClass]="menuOpen ? 'menu-logo' : 'menu-logo-collapsed'" 
+        />
       </div>
-      <!-- Toggle Button (Positioned inside the side menu header) -->
+
+      <!-- Toggle Button -->
       <button mat-icon-button (click)="toggleMenu()" class="menu-toggle-btn" [class.closed]="!menuOpen">
         <mat-icon>{{ menuOpen ? 'menu_open' : 'menu' }}</mat-icon>
       </button>
@@ -16,11 +22,11 @@
     <!-- Navigation Items -->
     <nav class="menu-nav">
       <a routerLink="/dashboard" routerLinkActive="active" [class.active-item]="isActive('/dashboard')" class="nav-item">
-      <mat-icon>dashboard</mat-icon>
-      <span *ngIf="menuOpen">Dashboard</span>
-    </a>
-      
-      <!-- Ticket Management Expansion Panel -->
+        <mat-icon>dashboard</mat-icon>
+        <span *ngIf="menuOpen">Dashboard</span>
+      </a>
+
+      <!-- Ticket Management Panel -->
       <mat-expansion-panel class="ticket-panel" [expanded]="isTicketPanelExpanded" *ngIf="menuOpen">
         <mat-expansion-panel-header class="ticket-panel-header">
           <mat-panel-title>
@@ -28,7 +34,7 @@
             <span>Ticket Management</span>
           </mat-panel-title>
         </mat-expansion-panel-header>
-        
+
         <div class="ticket-submenu">
           <a routerLink="/tickets" routerLinkActive="active" [class.active-item]="isActive('/tickets')" class="nav-item sub-item">
             <mat-icon>confirmation_number</mat-icon>
@@ -52,8 +58,8 @@
           </a>
         </div>
       </mat-expansion-panel>
-      
-      <!-- Individual ticket management items when menu is closed -->
+
+      <!-- Items when menu is closed -->
       <div class="ticket-items-closed" *ngIf="!menuOpen">
         <a routerLink="/tickets" routerLinkActive="active" [class.active-item]="isActive('/tickets')" class="nav-item" matTooltip="Tickets">
           <mat-icon>confirmation_number</mat-icon>
@@ -71,49 +77,49 @@
           <mat-icon>history</mat-icon>
         </a>
       </div>
-      
+
       <a routerLink="/article-list" routerLinkActive="active" [class.active-item]="isActive('/article')" class="nav-item">
         <mat-icon>article</mat-icon>
         <span *ngIf="menuOpen">Articles</span>
       </a>
-      
+
       <a routerLink="/users" routerLinkActive="active" [class.active-item]="isActive('/users')" class="nav-item">
         <mat-icon>people</mat-icon>
-      <span *ngIf="menuOpen">Utilisateurs</span>
-    </a>
-      
+        <span *ngIf="menuOpen">Utilisateurs</span>
+      </a>
+
       <a routerLink="/service" routerLinkActive="active" [class.active-item]="isActive('/service')" class="nav-item">
         <mat-icon>build</mat-icon>
         <span *ngIf="menuOpen">Service</span>
       </a>
-      
+
       <a routerLink="/queue" routerLinkActive="active" [class.active-item]="isActive('/queue')" class="nav-item">
         <mat-icon>queue</mat-icon>
         <span *ngIf="menuOpen">Queue</span>
-    </a>
-  </nav>
+      </a>
+    </nav>
 
-    <!-- User Card at Bottom (Horizontal Layout) -->
+    <!-- User Card -->
     <div class="user-card">
       <div class="user-info" *ngIf="menuOpen">
-    <div class="user-avatar">
-      <img *ngIf="user?.avatar; else defaultAvatar" [src]="user.avatar" alt="User Avatar" class="avatar-img" />
-      <ng-template #defaultAvatar>
-        <div class="avatar-circle">
-          <mat-icon>account_circle</mat-icon>
+        <div class="user-avatar">
+          <img *ngIf="user?.avatar; else defaultAvatar" [src]="user.avatar" alt="User Avatar" class="avatar-img" />
+          <ng-template #defaultAvatar>
+            <div class="avatar-circle">
+              <mat-icon>account_circle</mat-icon>
+            </div>
+          </ng-template>
         </div>
-      </ng-template>
-    </div>
-        
+
         <div class="user-details">
           <span class="user-name">{{ user?.name || 'User' }}</span>
           <button mat-icon-button color="warn" class="logout-btn" (click)="logout()" matTooltip="Logout">
             <mat-icon>exit_to_app</mat-icon>
-      </button>
-    </div>
-  </div>
-      
-      <!-- User card when menu is closed (shows only avatar) -->
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsed user info -->
       <div class="user-info-closed" *ngIf="!menuOpen">
         <div class="user-avatar">
           <img *ngIf="user?.avatar; else defaultAvatarClosed" [src]="user.avatar" alt="User Avatar" class="avatar-img" />

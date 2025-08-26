@@ -5,7 +5,7 @@ import { TicketHistory } from '../models/ticket-history.model';
 
 @Injectable({ providedIn: 'root' })
 export class TicketHistoryService {
-  private apiUrl = '/api/ticket_history';
+  private apiUrl = 'http://localhost:8080/api/ticket-history';
 
   constructor(private http: HttpClient) {}
 
@@ -23,6 +23,11 @@ export class TicketHistoryService {
 
   getTicketHistory(id: number): Observable<TicketHistory> {
     return this.http.get<TicketHistory>(`${this.apiUrl}/${id}`);
+  }
+
+  // Alias pour la compatibilité avec le composant TicketHistoryDetail
+  getTicketHistoryById(id: string): Observable<TicketHistory> {
+    return this.getTicketHistory(Number(id));
   }
 
   createTicketHistory(history: TicketHistory): Observable<TicketHistory> {

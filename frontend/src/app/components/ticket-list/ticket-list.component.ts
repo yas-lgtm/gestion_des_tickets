@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 import { TicketService } from '../../services/ticket.service';
+import { TicketDetailComponent } from '../ticket-detail/ticket-detail.component';
 import { TicketPriorityService } from '../../services/ticket-priority.service';
 import { TicketStateService } from '../../services/ticket-state.service';
 import { TicketTypeService } from '../../services/ticket-type.service';
@@ -17,7 +19,7 @@ import { Queue } from '../../models/queue.model';
   styleUrls: ['./ticket-list.component.css']
 })
 export class TicketListComponent implements OnInit {
-    tickets: Ticket[] = [];
+  tickets: Ticket[] = [];
   filteredTickets: Ticket[] = [];
   priorities: TicketPriority[] = [];
   states: TicketState[] = [];
@@ -44,7 +46,8 @@ export class TicketListComponent implements OnInit {
     private stateService: TicketStateService,
     private typeService: TicketTypeService,
     private queueService: QueueService,
-    private router: Router
+    private router: Router,
+    private dialog: MatDialog
   ) {}
 
     ngOnInit() {
@@ -53,8 +56,8 @@ export class TicketListComponent implements OnInit {
 
   loadData() {
     // Load tickets
-    this.ticketService.getTickets({ page: 0, size: 1000 }).subscribe(data => {
-      this.tickets = data.content;
+    this.ticketService.getTickets().subscribe(data => {
+      this.tickets = data.content || data;
       this.applyFilters();
     });
 
@@ -62,23 +65,26 @@ export class TicketListComponent implements OnInit {
     this.priorityService.getPriorities().subscribe(data => this.priorities = data);
     this.stateService.getStates().subscribe(data => this.states = data);
     this.typeService.getTypes().subscribe(data => this.types = data);
-    this.queueService.getQueues().subscribe(data => this.queues = data);
+    this.queueService.getQueues().subscribe(data => {
+      this.queues = data
+      console.log('Queues loaded: ' + this.queues.length);
+    });
   }
 
   applyFilters() {
     this.filteredTickets = this.tickets.filter(ticket => {
       // State filter
-      if (this.selectedStateId && ticket.ticket_state_id !== this.selectedStateId) {
+      if (this.selectedStateId && ticket.ticketStateId !== this.selectedStateId) {
         return false;
       }
       
       // Priority filter
-      if (this.selectedPriorityId && ticket.ticket_priority_id !== this.selectedPriorityId) {
+      if (this.selectedPriorityId && ticket.ticketPriorityId !== this.selectedPriorityId) {
         return false;
       }
       
       // Type filter
-      if (this.selectedTypeId && ticket.type_id !== this.selectedTypeId) {
+      if (this.selectedTypeId && ticket.typeId !== this.selectedTypeId) {
         return false;
       }
       
@@ -211,6 +217,7 @@ export class TicketListComponent implements OnInit {
 
   getQueueName(queueId: number): string {
     const queue = this.queues.find(q => q.id === queueId);
+    console.log('Queue ID: ' + this.queues); // Debugging line
     return queue ? queue.name : 'Non défini';
   }
 
@@ -223,36 +230,18 @@ export class TicketListComponent implements OnInit {
     });
   }
 
-  // Calculate business days (simplified calculation)
+  // Use business days from backend
   getBusinessDays(ticket: Ticket): number {
-    if (!ticket.create_time || !ticket.change_time) return 0;
-    
-    const createDate = new Date(ticket.create_time);
-    const changeDate = new Date(ticket.change_time);
-    const diffTime = Math.abs(changeDate.getTime() - createDate.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
-    return diffDays;
+    return ticket.businessDays || 0;
   }
 
   // Action methods
-  createTicket() {
-    this.router.navigate(['/tickets/new']);
-  }
-
   viewTicket(ticket: Ticket) {
-    this.router.navigate(['/tickets', ticket.id]);
+    const dialogRef = this.dialog.open(TicketDetailComponent, {
+      width: '800px',
+      maxHeight: '90vh',
+      data: { ticket: ticket },
+      panelClass: 'ticket-detail-dialog'
+    });
   }
-
-  editTicket(ticket: Ticket) {
-    this.router.navigate(['/tickets', ticket.id, 'edit']);
-  }
-
-  deleteTicket(ticket: Ticket) {
-    if (confirm(`Êtes-vous sûr de vouloir supprimer le ticket #${ticket.id} ?`)) {
-      this.ticketService.deleteTicket(ticket.id).subscribe(() => {
-        this.loadData();
-      });
-    }
-    }
 }

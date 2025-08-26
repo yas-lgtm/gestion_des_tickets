@@ -1,0 +1,41 @@
+<div class="priority-detail-container">
+  <div class="priority-card">
+    <div class="priority-header">
+      <div class="priority-id">
+        <span class="label">Priorité #</span>
+        <span class="value">{{data.priority.id}}</span>
+      </div>
+      <div class="priority-badge" [ngClass]="getPriorityClass()">
+        {{data.priority.name}}
+      </div>
+    </div>
+
+    <div class="priority-body">
+      <div class="priority-title">
+        <h2>{{data.priority.name}}</h2>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Nom</span>
+          <span class="value">{{data.priority.name}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Créé le</span>
+          <span class="value">{{formatDate(data.priority.createTime)}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Dernière modification</span>
+          <span class="value">{{formatDate(data.priority.changeTime)}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="priority-actions">
+      <button class="action-btn return" (click)="close()" matTooltip="Fermer">
+        <mat-icon>close</mat-icon>
+        <span>Fermer</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -5,7 +5,7 @@ import { Sla } from '../models/sla.model';
 
 @Injectable({ providedIn: 'root' })
 export class SlaService {
-    private apiUrl = '/api/slas';
+    private apiUrl = 'http://localhost:8080/api/slas';
 
     constructor(private http: HttpClient) {}
 
